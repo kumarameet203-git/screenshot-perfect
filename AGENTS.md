@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep shared navigation and footer in WorldShell around the root Outlet; use separate content routes so every page has independent navigation and metadata.
+- Keep friendship and gadget content in the browser-safe world module and reusable interactions in world-experiences; this avoids duplicate content and keeps the tribute frontend-only.
+- Use uploaded media through CDN asset pointers and define all visual roles in the global stylesheet; this keeps assets lightweight and the theme consistent.
