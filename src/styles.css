@@ -1247,3 +1247,59 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+/* Visual polish: richer depth, clearer type, livelier surfaces */
+:root {
+  --primary-glow: oklch(0.68 0.15 220);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --shadow-lift: 0 18px 40px -16px oklch(0.4 0.12 245 / 0.28);
+}
+.world-header {
+  position: sticky;
+  top: 0;
+  background: color-mix(in oklch, var(--background) 85%, transparent);
+  backdrop-filter: blur(12px);
+}
+.adventure-button {
+  background: var(--gradient-primary);
+  border-radius: 999px;
+}
+.adventure-button:hover {
+  background: var(--gradient-primary);
+  box-shadow: var(--shadow-lift);
+}
+.sunshine-button { border-radius: 999px; }
+.nav-link { font-size: 14px; }
+.nav-link.active::after { transform: translateX(-50%); }
+.hero-eyebrow, .eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-content h1 span {
+  background: var(--gradient-primary);
+  background-clip: text;
+  color: transparent;
+}
+.hero-copy { font-size: 16px; }
+.hero-sticker, .hero-bottom { font-size: 12px; }
+.section-heading p, .dream-band p, .about-copy p { font-size: 15px; }
+.friend-card { border-radius: 20px; padding: 32px 24px 20px; }
+.friend-card:hover, .gadget-card:hover { box-shadow: var(--shadow-lift); }
+.friend-card p, .friend-action { font-size: 13px; }
+.friend-emblem { box-shadow: var(--shadow-soft); }
+.gadget-card {
+  border-radius: 20px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.gadget-card:hover { transform: translateY(-6px); }
+.gadget-card p, .quality-item p, .kindness-band p { font-size: 14px; }
+.dream-band {
+  background: linear-gradient(135deg, var(--secondary), var(--pink));
+  border-radius: 28px;
+  margin: 30px 4%;
+}
+.about-image img { border-radius: 24px; box-shadow: var(--shadow-lift); }
+.story-dialog { border-radius: 24px; }
+.world-footer p { font-size: 13px; }
+.world-footer small, .world-footer > span { font-size: 11px; }
+@media (max-width: 767px) {
+  .dream-band { margin: 20px 4%; border-radius: 20px; }
+  .friend-card p, .friend-action { font-size: 12px; }
+}
