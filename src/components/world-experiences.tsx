@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { CharacterArt, GadgetArt } from "@/components/world-illustrations";
 import { friends, nextNote, notes, wonders } from "@/lib/world";
 const icons = {
   bell: Bell,
@@ -34,8 +35,10 @@ export function FriendGrid({ detailed = false }: { detailed?: boolean }) {
           return (
             <article className={`friend-card tone-${friend.tone}`} key={friend.name}>
               <div className="friend-emblem">
-                <Icon size={32} strokeWidth={1.7} />
-                <span className="emblem-spark">✦</span>
+                <CharacterArt name={friend.name} />
+                <span className="emblem-badge" aria-hidden="true">
+                  <Icon size={14} />
+                </span>
               </div>
               <h3>{friend.name}</h3>
               <p>{friend.label}</p>
@@ -60,9 +63,11 @@ export function FriendGrid({ detailed = false }: { detailed?: boolean }) {
         }}
       >
         <DialogContent className="story-dialog">
-          <span className="dialog-symbol">
-            <Heart />
-          </span>
+          {selected && (
+            <div className="dialog-portrait">
+              <CharacterArt name={selected.name} />
+            </div>
+          )}
           <DialogTitle>{selected?.name}</DialogTitle>
           <DialogDescription>{selected?.description}</DialogDescription>
           <blockquote>“{selected?.quote}”</blockquote>
@@ -81,7 +86,8 @@ export function Pocket({ compact = false }: { compact?: boolean }) {
           return (
             <article key={gadget.name} className={`gadget-card tone-${gadget.color}`}>
               <div className="gadget-icon">
-                <Icon size={42} strokeWidth={1.4} />
+                <GadgetArt name={gadget.name} tone={gadget.color} />
+                <Icon size={16} className="gadget-badge" aria-hidden="true" />
               </div>
               <h3>{gadget.name}</h3>
               <p>{gadget.text}</p>
@@ -100,9 +106,11 @@ export function Pocket({ compact = false }: { compact?: boolean }) {
         }}
       >
         <DialogContent className="story-dialog">
-          <span className="dialog-symbol">
-            <Sparkles />
-          </span>
+          {selected && (
+            <div className="dialog-portrait">
+              <GadgetArt name={selected.name} tone={selected.color} />
+            </div>
+          )}
           <DialogTitle>{selected?.name}</DialogTitle>
           <DialogDescription className="adventure-result">{selected?.result}</DialogDescription>
           <Button variant="adventure" onClick={() => setSelected(null)}>

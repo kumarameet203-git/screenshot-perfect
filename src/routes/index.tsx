@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, Heart, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FriendGrid, KindnessNote, SectionHeading } from "@/components/world-experiences";
 import { pageHead } from "@/lib/world";
+import { CharacterArt, GadgetArt } from "@/components/world-illustrations";
 import nobita from "@/assets/nobita-adventure.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -28,6 +29,12 @@ function Index() {
         <div className="cloud cloud-two" />
         <span className="hero-spark spark-one">✦</span>
         <span className="hero-spark spark-two">✧</span>
+        <div className="hero-float float-copter" aria-hidden="true">
+          <GadgetArt name="Take-copter" />
+        </div>
+        <div className="hero-float float-friend" aria-hidden="true">
+          <CharacterArt name="Doraemon" />
+        </div>
         <div className="hero-content">
           <div className="hero-eyebrow">
             <span />
@@ -78,6 +85,11 @@ function Index() {
           </span>
         </div>
         <div className="hero-bottom">
+          <span className="hero-gang" aria-label="Doraemon, Shizuka, Gian and Suneo">
+            {["Doraemon", "Shizuka", "Gian", "Suneo"].map((n) => (
+              <CharacterArt key={n} name={n} />
+            ))}
+          </span>
           <span>FRIENDSHIP. DAYDREAMS. ENDLESS POSSIBILITIES.</span>
           <Button
             variant="ghost"
@@ -116,7 +128,7 @@ function Index() {
       </section>
       <section className="dream-band">
         <div className="dream-symbol">
-          <DoorIcon />
+          <GadgetArt name="Anywhere Door" tone="pink" />
         </div>
         <div>
           <span className="eyebrow">IMAGINATION HAS NO LIMITS</span>
@@ -142,15 +154,5 @@ function Index() {
         <KindnessNote />
       </div>
     </>
-  );
-}
-function DoorIcon() {
-  return (
-    <div className="illustrated-door">
-      <div className="door-panel">
-        <span />
-      </div>
-      <span className="door-spark">✦</span>
-    </div>
   );
 }
