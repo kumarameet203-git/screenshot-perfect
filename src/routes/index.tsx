@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { FriendGrid, KindnessNote, SectionHeading } from "@/components/world-experiences";
 import { pageHead } from "@/lib/world";
 import { CharacterArt, GadgetArt } from "@/components/world-illustrations";
-import nobita from "@/assets/nobita-adventure.png.asset.json";
+import nobita from "@/assets/nobita-adventure.png";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
@@ -19,7 +19,7 @@ function Index() {
       <section className="home-hero">
         <div className="hero-image">
           <img
-            src={nobita.url}
+            src={nobita}
             alt="Nobita smiling in his yellow hoodie, with a steam train, Big Ben, and a red double-decker bus"
             fetchPriority="high"
           />

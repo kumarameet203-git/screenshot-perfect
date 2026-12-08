@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Heart, CloudSun, Sprout, Glasses } from "lucide-react";
-import nobita from "@/assets/nobita-adventure.png.asset.json";
+import nobita from "@/assets/nobita-adventure.png";
 import { Button } from "@/components/ui/button";
 import { KindnessNote } from "@/components/world-experiences";
 import { pageHead } from "@/lib/world";
@@ -28,7 +28,7 @@ function About() {
       </section>
       <section className="about-story content-section">
         <figure className="about-image">
-          <img src={nobita.url} alt="An excited Nobita setting off on an adventure" />
+          <img src={nobita} alt="An excited Nobita setting off on an adventure" />
           <figcaption>A world of adventures starts with a little imagination.</figcaption>
         </figure>
         <div className="about-copy">
